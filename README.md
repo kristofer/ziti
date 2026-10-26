@@ -62,6 +62,8 @@ It's a very simple editor, with kinda-"Mac-Emacs"-like key bindings. It uses `go
 
 The central data structure is an array of lines (type erow struct). Each line in the file has a struct, which contains an array of rune. (If you're not familiar with Go's _runes_, they are Go's unicode code points (or characters))
 
+Someday, maybe I'll put in a piece-table like I did in (this one)[].
+
 Multiple buffers, but no window splits. Two _mini modes_,  one for the search modal operations, and
 one for opening files.
 
