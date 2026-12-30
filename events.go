@@ -202,19 +202,36 @@ func (e *editor) editorProcessEvent(ev termbox.Event) {
 }
 
 func (e *editor) setPointForMouse(mc, mr int) {
-	if mr > e.screenrows {
-		mr = e.screenrows
+	if e.cb.numrows == 0 {
+		e.cb.point.c = 0
+		e.cb.point.co = 0
+		e.cb.point.r = 0
+		e.cb.point.ro = 0
+		return
 	}
-	if mr >= e.cb.numrows {
-		mr = e.cb.numrows - 1
+	if mr < 0 {
+		mr = 0
 	}
-	line := e.cb.rows[e.cb.point.r+e.cb.point.ro]
+	if e.screenrows > 0 && mr >= e.screenrows {
+		mr = e.screenrows - 1
+	}
+	filerow := mr + e.cb.point.ro
+	if filerow >= e.cb.numrows {
+		filerow = e.cb.numrows - 1
+		if e.cb.point.ro > filerow {
+			e.cb.point.ro = filerow
+		}
+		mr = filerow - e.cb.point.ro
+	}
+	line := e.cb.rows[filerow]
+	if mc < 0 {
+		mc = 0
+	}
 	if mc >= line.size {
 		mc = line.size
 	}
 	if mc > 0 && mc < line.size {
 		mc = e.mapRenderToRunes(line, mc)
-		//log.Printf("mc %d\n", mc)
 	}
 	e.cb.point.c = mc
 	e.cb.point.r = mr
